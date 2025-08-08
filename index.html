@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Code Export</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- Centered Export Code Button -->
+  <div class="export-button-container">
+    <button id="open-modal-btn" class="export-code-btn">Export Code</button>
+  </div>
+
+  <div class="centered-background">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <strong>Code Export</strong>
+          <div class="modal-subtitle">Manage how you download your website's code.</div>
+        </div>
+        <button class="close-btn">×</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="htmlcss-tab">HTML &amp; CSS</button>
+        <button class="tab" id="nextjs-tab">NextJS</button>
+      </div>
+      <form id="export-form">
+        <div id="htmlcss-options" class="options active">
+          <label><input type="checkbox" checked /> Export as HTML &amp; CSS</label>
+          <label><input type="checkbox" checked /> Include assets (images, styles, fonts, etc.)</label>
+          <label><input type="checkbox" checked /> Include custom code</label>
+          <button type="submit" class="export-btn">Download HTML &amp; CSS Project</button>
+        </div>
+        <div id="nextjs-options" class="options">
+          <label><input type="checkbox" checked /> Export as NextJS Project</label>
+          <label><input type="checkbox" checked /> Use app directory (NextJS 13+)</label>
+          <label><input type="checkbox" checked /> Include assets locally (images, styles, fonts, etc.)</label>
+          <label><input type="checkbox" checked /> Include custom code</label>
+          <button type="submit" class="export-btn">Download NextJS Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+ <script>
+  document.querySelector('#htmlcss-tab').onclick = function () {
+    document.querySelector('#htmlcss-tab').classList.add('active');
+    document.querySelector('#nextjs-tab').classList.remove('active');
+    document.querySelector('#htmlcss-options').classList.add('active');
+    document.querySelector('#nextjs-options').classList.remove('active');
+  };
+
+  document.querySelector('#nextjs-tab').onclick = function () {
+    document.querySelector('#nextjs-tab').classList.add('active');
+    document.querySelector('#htmlcss-tab').classList.remove('active');
+    document.querySelector('#nextjs-options').classList.add('active');
+    document.querySelector('#htmlcss-options').classList.remove('active');
+  };
+
+  // Open modal & hide Export Code button
+  document.querySelector('#open-modal-btn').onclick = function () {
+    document.querySelector('.modal').style.display = 'block';
+    document.querySelector('.export-button-container').style.display = 'none';
+  };
+
+  // Close modal (optional: you could show Export Code button again here if needed)
+  document.querySelector('.close-btn').onclick = function () {
+    document.querySelector('.modal').style.display = 'none';
+  };
+</script>
+
+</body>
+</html>
